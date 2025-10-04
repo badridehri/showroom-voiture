@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation | LuxWheels Gallery</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(90deg, #D4AF37 0%, #F9F295 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .form-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 1px #D4AF37;
+        }
+        .car-selected {
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        }
+        .confirmation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .confirmation-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-filter backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gold-gradient-text">LUXWHEELS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Accueil</a>
+                        <a href="catalogue.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Catalogue</a>
+                        <a href="galerie.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Galerie</a>
+                        <a href="about.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Showroom</a>
+                        <a href="contact.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <a href="reservation.html" class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-yellow-300 hover:bg-yellow-400">
+                        Réserver maintenant
+                    </a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="bg-black inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Accueil</a>
+                <a href="catalogue.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Catalogue</a>
+                <a href="galerie.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Galerie</a>
+                <a href="about.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Showroom</a>
+                <a href="contact.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="reservation.html" class="block w-full text-center text-black bg-yellow-300 hover:bg-yellow-400 px-3 py-2 rounded-md text-base font-medium">Réserver maintenant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Reservation Steps -->
+            <div class="mb-12">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-bold gold-gradient-text">Réserver votre visite</h1>
+                    <div class="flex items-center mt-4 md:mt-0">
+                        <div class="flex items-center text-yellow-300">
+                            <div class="w-8 h-8 rounded-full bg-yellow-300 flex items-center justify-center">
+                                <span class="text-black font-bold">1</span>
+                            </div>
+                            <div class="w-16 h-1 bg-gray-700 mx-2"></div>
+                        </div>
+                        <div class="flex items-center text-gray-400">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
+                                <span class="font-bold">2</span>
+                            </div>
+                            <div class="w-16 h-1 bg-gray-700 mx-2"></div>
+                        </div>
+                        <div class="flex items-center text-gray-400">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
+                                <span class="font-bold">3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-lg text-gray-400">Sélectionnez le véhicule qui vous intéresse et choisissez une date de visite dans notre showroom.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Car Selection -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Sélectionnez un véhicule</h2>
+                    <div class="space-y-6" id="car-selection">
+                        <!-- Car 1 -->
+                        <div class="car-item bg-gray-900 rounded-lg p-6 cursor-pointer transition duration-300 car-selected" data-car-id="1">
+                            <div class="flex flex-col sm:flex-row gap-6">
+                                <div class="flex-shrink-0">
+                                    <img src="http://static.photos/automotive/640x360/18" alt="Porsche 911 Turbo S" class="w-full sm:w-48 h-32 object-cover rounded-lg">
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Porsche 911 Turbo S</h3>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-yellow-300 font-bold">249 900 €</span>
+                                        <span class="text-gray-400">2022 • 5 000 km</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">650 CH</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 2.7s</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                                    </div>
+                                    <div class="flex items-center text-yellow-300">
+                                        <i data-feather="check-circle" class="mr-2"></i>
+                                        <span>Sélectionné</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car 2 -->
+                        <div class="car-item bg-gray-900 rounded-lg p-6 cursor-pointer transition duration-300 hover:bg-gray-800" data-car-id="2">
+                            <div class="flex flex-col sm:flex-row gap-6">
+                                <div class="flex-shrink-0">
+                                    <img src="http://static.photos/automotive/640x360/19" alt="Mercedes-AMG GT R" class="w-full sm:w-48 h-32 object-cover rounded-lg">
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Mercedes-AMG GT R</h3>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-yellow-300 font-bold">189 900 €</span>
+                                        <span class="text-gray-400">2021 • 8 200 km</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">585 CH</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.6s</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                                    </div>
+                                    <div class="flex items-center text-yellow-300">
+                                        <i data-feather="plus-circle" class="mr-2"></i>
+                                        <span>Sélectionner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car 3 -->
+                        <div class="car-item bg-gray-900 rounded-lg p-6 cursor-pointer transition duration-300 hover:bg-gray-800" data-car-id="3">
+                            <div class="flex flex-col sm:flex-row gap-6">
+                                <div class="flex-shrink-0">
+                                    <img src="http://static.photos/automotive/640x360/20" alt="Ferrari 488 GTB" class="w-full sm:w-48 h-32 object-cover rounded-lg">
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Ferrari 488 GTB</h3>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-yellow-300 font-bold">289 900 €</span>
+                                        <span class="text-gray-400">2019 • 12 500 km</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">670 CH</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.0s</span>
+                                        <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                                    </div>
+                                    <div class="flex items-center text-yellow-300">
+                                        <i data-feather="plus-circle" class="mr-2"></i>
+                                        <span>Sélectionner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View All Link -->
+                        <div class="text-center">
+                            <a href="catalogue.html" class="inline-flex items-center text-yellow-300 hover:text-yellow-400">
+                                <span>Voir tout le catalogue</span>
+                                <i data-feather="arrow-right" class="ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Selection & Form -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Choisissez une date</h2>
+                    <div class="bg-gray-900 rounded-lg p-6 mb-6">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Date de visite</label>
+                            <input type="date" id="visit-date" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Heure de visite</label>
+                            <select id="visit-time" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                                <option value="">Sélectionnez une heure</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Nombre de personnes</label>
+                            <select id="number-people" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                                <option value="1">1 personne</option>
+                                <option value="2" selected>2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5 personnes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Vos informations</h2>
+                    <div class="bg-gray-900 rounded-lg p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Prénom</label>
+                                <input type="text" id="first-name" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nom</label>
+                                <input type="text" id="last-name" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Téléphone</label>
+                            <input type="tel" id="phone" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Message (optionnel)</label>
+                            <textarea rows="3" id="message" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white form-input focus:outline-none focus:ring-1 focus:ring-yellow-300"></textarea>
+                        </div>
+                        <button id="confirm-reservation" class="w-full bg-yellow-300 text-black font-bold py-3 px-4 rounded-md hover:bg-yellow-400 transition duration-300">
+                            Confirmer la réservation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay de confirmation -->
+    <div id="confirmation-overlay" class="confirmation-overlay hidden">
+        <div class="confirmation-content">
+            <div class="mb-6">
+                <i data-feather="check-circle" class="w-16 h-16 text-green-500 mx-auto mb-4"></i>
+                <h2 class="text-3xl font-bold gold-gradient-text mb-4">Merci pour votre visite !</h2>
+                <p class="text-xl text-gray-300 mb-2">Votre réservation a été confirmée avec succès.</p>
+                <p class="text-lg text-gray-400">Nous vous attendons avec impatience dans notre showroom.</p>
+            </div>
+            <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                <p class="text-yellow-300 font-semibold" id="reservation-details"></p>
+            </div>
+            <button id="close-confirmation" class="bg-yellow-300 text-black font-bold py-3 px-8 rounded-md hover:bg-yellow-400 transition duration-300">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialiser les icônes Feather
+        feather.replace();
+        
+        // Gérer le menu mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+            
+            // Changer l'icône
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-feather', 'menu');
+            } else {
+                icon.setAttribute('data-feather', 'x');
+            }
+            feather.replace();
+        });
+        
+        // Gérer la sélection de voiture
+        document.querySelectorAll('.car-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Retirer la sélection de toutes les voitures
+                document.querySelectorAll('.car-item').forEach(car => {
+                    car.classList.remove('car-selected');
+                    const icon = car.querySelector('i');
+                    icon.setAttribute('data-feather', 'plus-circle');
+                    const text = car.querySelector('.flex.items-center.text-yellow-300 span');
+                    if (text) text.textContent = 'Sélectionner';
+                });
+                
+                // Ajouter la sélection à la voiture cliquée
+                this.classList.add('car-selected');
+                const icon = this.querySelector('i');
+                icon.setAttribute('data-feather', 'check-circle');
+                const text = this.querySelector('.flex.items-center.text-yellow-300 span');
+                if (text) text.textContent = 'Sélectionné';
+                
+                // Mettre à jour les icônes
+                feather.replace();
+            });
+        });
+
+        // Gérer la confirmation de réservation
+        document.getElementById('confirm-reservation').addEventListener('click', function() {
+            // Récupérer les informations de réservation
+            const selectedCar = document.querySelector('.car-selected h3').textContent;
+            const visitDate = document.getElementById('visit-date').value;
+            const visitTime = document.getElementById('visit-time').value;
+            const firstName = document.getElementById('first-name').value || 'Client';
+            
+            // Formater la date si elle existe
+            let formattedDate = 'Date à confirmer';
+            if (visitDate) {
+                const dateObj = new Date(visitDate);
+                formattedDate = dateObj.toLocaleDateString('fr-FR', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            
+            // Créer le message de confirmation
+            let detailsText = `Réservation pour: ${selectedCar}`;
+            if (visitDate && visitTime) {
+                detailsText += `<br>Le ${formattedDate} à ${visitTime}`;
+            }
+            
+            // Afficher l'overlay de confirmation
+            document.getElementById('reservation-details').innerHTML = detailsText;
+            document.getElementById('confirmation-overlay').classList.remove('hidden');
+            
+            // Mettre à jour les icônes
+            feather.replace();
+        });
+
+        // Fermer l'overlay de confirmation
+        document.getElementById('close-confirmation').addEventListener('click', function() {
+            document.getElementById('confirmation-overlay').classList.add('hidden');
+        });
+
+        // Fermer l'overlay en cliquant à l'extérieur
+        document.getElementById('confirmation-overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

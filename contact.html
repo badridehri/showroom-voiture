@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | LuxWheels Gallery</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(90deg, #D4AF37 0%, #F9F295 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.3);
+        }
+        .form-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 1px #D4AF37;
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-filter backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gold-gradient-text">LUXWHEELS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Accueil</a>
+                        <a href="catalogue.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Catalogue</a>
+                        <a href="galerie.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Galerie</a>
+                        <a href="about.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Showroom</a>
+                        <a href="contact.html" class="text-yellow-300 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <a href="reservation.html" class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-yellow-300 hover:bg-yellow-400">
+                        Réserver maintenant
+                    </a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="bg-black inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Accueil</a>
+                <a href="catalogue.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Catalogue</a>
+                <a href="galerie.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Galerie</a>
+                <a href="about.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Showroom</a>
+                <a href="contact.html" class="text-yellow-300 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="reservation.html" class="block w-full text-center text-black bg-yellow-300 hover:bg-yellow-400 px-3 py-2 rounded-md text-base font-medium">Réserver maintenant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Hero Section -->
+            <div class="mb-16 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 gold-gradient-text">Contactez LuxWheels</h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Notre équipe est à votre disposition pour répondre à toutes vos questions et organiser votre visite dans notre showroom.</p>
+            </div>
+
+            <!-- Contact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Card 1 -->
+                <div class="contact-card bg-gray-900 rounded-lg p-8 transition duration-300">
+                    <div class="w-14 h-14 bg-yellow-300 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="map-pin" class="text-black w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Notre Showroom</h3>
+                    <address class="not-italic text-gray-400">
+                        <p>123 Avenue des Champs-Élysées</p>
+                        <p>75008 Paris, France</p>
+                    </address>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="contact-card bg-gray-900 rounded-lg p-8 transition duration-300">
+                    <div class="w-14 h-14 bg-yellow-300 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="phone" class="text-black w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Téléphone</h3>
+                    <p class="text-gray-400 mb-2">+33 1 23 45 67 89</p>
+                    <a href="https://wa.me/33123456789" class="inline-flex items-center text-yellow-300 hover:text-yellow-400">
+                        <i data-feather="message-circle" class="mr-2 w-4 h-4"></i> WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="contact-card bg-gray-900 rounded-lg p-8 transition duration-300">
+                    <div class="w-14 h-14 bg-yellow-300 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="mail" class="text-black w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Email</h3>
+                    <p class="text-gray-400 mb-2">contact@luxwheels.com</p>
+                    <a href="mailto:contact@luxwheels.com" class="inline-flex items-center text-yellow-300 hover:text-yellow-400">
+                        <i data-feather="send" class="mr-2 w-4 h-4"></i> Envoyer un email
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Envoyez-nous un message</h2>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-300 mb-1">Prénom</label>
+                                <input type="text" id="first-name" name="first-name" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-300 mb-1">Nom</label>
+                                <input type="text" id="last-name" name="last-name" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" name="email" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-300 mb-1">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-1">Sujet</label>
+                            <select id="subject" name="subject" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300">
+                                <option value="" disabled selected>Sélectionnez un sujet</option>
+                                <option value="info">Demande d'information</option>
+                                <option value="test-drive">Demande d'essai</option>
+                                <option value="appointment">Rendez-vous au showroom</option>
+                                <option value="finance">Financement</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" class="form-input w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-1 focus:ring-yellow-300"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-3 px-4 rounded transition duration-300">
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Map & Hours -->
+                <div>
+                    <div class="mb-8">
+    <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Localisation</h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25585.134415691235!2d3.0389774743164146!3d36.719155500000014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fad1566bdb373%3A0xcf2830e779dc9a03!2sDAHRA%20AUTO!5e0!3m2!1sfr!2sdz!4v1759558827877!5m2!1sfr!2sdz" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6 gold-gradient-text">Horaires d'ouverture</h2>
+                        <div class="bg-gray-900 rounded-lg p-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Lundi - Vendredi</span>
+                                    <span class="text-white font-medium">10h - 19h</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Samedi</span>
+                                    <span class="text-white font-medium">10h - 18h</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Dimanche</span>
+                                    <span class="text-gray-400">Sur rendez-vous</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-6 border-t border-gray-800">
+                                <p class="text-gray-400 text-sm">Pour des visites en dehors des heures d'ouverture, veuillez nous contacter pour prendre rendez-vous.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 gold-gradient-text">LUXWHEELS</h3>
+                    <p class="text-gray-400">Le showroom automobile de luxe où l'excellence rencontre la passion.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Accueil</a></li>
+                        <li><a href="catalogue.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Catalogue</a></li>
+                        <li><a href="galerie.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Galerie</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Showroom</a></li>
+                        <li><a href="contact.html" class="text-yellow-300 hover:text-yellow-400 transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="reservation.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Réserver un essai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Financement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Livraison</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Certification</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Reprise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Contact</h4>
+                    <address class="not-italic text-gray-400">
+                        <p class="mb-2">123 Avenue des Champs-Élysées</p>
+                        <p class="mb-2">75008 Paris, France</p>
+                        <p class="mb-2">+33 1 23 45 67 89</p>
+                        <p class="mb-4">contact@luxwheels.com</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="linkedin"></i></a>
+                        </div>
+                    </address>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2023 LuxWheels. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Mentions légales</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Politique de confidentialité</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Conditions générales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Maps API -->
+    <script>
+        function initMap() {
+            // Coordinates for Champs-Élysées, Paris
+            const luxwheels = { lat: 48.8708, lng: 2.3131 };
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 15,
+                center: luxwheels,
+                styles: [
+                    {
+                        "featureType": "all",
+                        "elementType": "labels.text.fill",
+                        "stylers": [
+                            {
+                                "color": "#ffffff"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "all",
+                        "elementType": "labels.text.stroke",
+                        "stylers": [
+                            {
+                                "color": "#000000"
+                            },
+                            {
+                                "lightness": 13
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "administrative",
+                        "elementType": "geometry.fill",
+                        "stylers": [
+                            {
+                                "color": "#000000"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "administrative",
+                        "elementType": "geometry.stroke",
+                        "stylers": [
+                            {
+                                "color": "#144b53"
+                            },
+                            {
+                                "lightness": 14
+                            },
+                            {
+                                "weight": 1.4
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "all",
+                        "stylers": [
+                            {
+                                "color": "#08304b"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "poi",
+                        "elementType": "geometry",
+                        "stylers": [
+                            {
+                                "color": "#0c4152"
+                            },
+                            {
+                                "lightness": 5
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "road.highway",
+                        "elementType": "geometry.fill",
+                        "stylers": [
+                            {
+                                "color": "#000000"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "road.highway",
+                        "elementType": "geometry.stroke",
+                        "stylers": [
+                            {
+                                "color": "#0b434f"
+                            },
+                            {
+                                "lightness": 25
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "road.arterial",
+                        "elementType": "geometry.fill",
+                        "stylers": [
+                            {
+                                "color": "#000000"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "road.arterial",
+                        "elementType": "geometry.stroke",
+                        "stylers": [
+                            {
+                                "color": "#0b3d51"
+                            },
+                            {
+                                "lightness": 16
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "road.local",
+                        "elementType": "geometry",
+                        "stylers": [
+                            {
+                                "color": "#000000"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "transit",
+                        "elementType": "all",
+                        "stylers": [
+                            {
+                                "color": "#146474"
+                            }
+                        ]
+                    },
+                    {
+                        "featureType": "water",
+                        "elementType": "all",
+                        "stylers": [
+                            {
+                                "color": "#021019"
+                            }
+                        ]
+                    }
+                ]
+            });
+            const marker = new google.maps.Marker({
+                position: luxwheels,
+                map: map,
+                icon: {
+                    url: "https://maps.google.com/mapfiles/ms/icons/yellow-dot.png"
+                }
+            });
+        }
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('[aria-controls="mobile-menu"]');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !expanded);
+                mobileMenu.classList.toggle('hidden');
+                
+                // Change icon
+                const icon = this.querySelector('i');
+                if (expanded) {
+                    icon.setAttribute('data-feather', 'menu');
+                } else {
+                    icon.setAttribute('data-feather', 'x');
+                }
+                feather.replace();
+            });
+
+            // Form submission
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // In a real implementation, you would send the form data to a server
+                    alert('Merci pour votre message! Nous vous contacterons bientôt.');
+                    form.reset();
+                });
+            }
+        });
+        feather.replace();
+    </script>
+</body>
+</html>

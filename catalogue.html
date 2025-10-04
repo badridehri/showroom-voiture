@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue | LuxWheels Gallery</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(90deg, #D4AF37 0%, #F9F295 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .filter-checkbox:checked + .filter-label {
+            background-color: #D4AF37;
+            color: black;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-filter backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gold-gradient-text">LUXWHEELS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Accueil</a>
+                        <a href="catalogue.html" class="text-yellow-300 px-3 py-2 text-sm font-medium">Catalogue</a>
+                        <a href="galerie.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Galerie</a>
+                        <a href="about.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Showroom</a>
+                        <a href="contact.html" class="text-white hover:text-yellow-300 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <a href="reservation.html" class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-yellow-300 hover:bg-yellow-400">
+                        Réserver maintenant
+                    </a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="bg-black inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Accueil</a>
+                <a href="catalogue.html" class="text-yellow-300 block px-3 py-2 rounded-md text-base font-medium">Catalogue</a>
+                <a href="galerie.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Galerie</a>
+                <a href="about.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Showroom</a>
+                <a href="contact.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="reservation.html" class="block w-full text-center text-black bg-yellow-300 hover:bg-yellow-400 px-3 py-2 rounded-md text-base font-medium">Réserver maintenant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Hero Section -->
+            <div class="mb-12 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 gold-gradient-text">Notre Collection Exclusive</h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Découvrez notre sélection minutieuse de véhicules d'exception, chaque modèle étant inspecté et certifié par nos experts.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="mb-12 bg-gray-900 rounded-lg p-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-lg font-semibold mb-2">Filtrer par :</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <!-- Brand Filter -->
+                            <div class="relative">
+                                <input type="checkbox" id="brand-filter" class="hidden filter-checkbox">
+                                <label for="brand-filter" class="filter-label cursor-pointer bg-gray-800 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                    Marque <i data-feather="chevron-down" class="ml-2 w-4 h-4"></i>
+                                </label>
+                                <div class="absolute z-10 mt-2 w-64 bg-gray-800 rounded-lg shadow-lg py-1 hidden">
+                                    <div class="px-3 py-2">
+                                        <input type="text" placeholder="Rechercher une marque..." class="w-full bg-gray-700 text-white px-3 py-1 rounded text-sm mb-2">
+                                    </div>
+                                    <div class="max-h-60 overflow-y-auto">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Toutes les marques</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">BMW</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Mercedes</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Porsche</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Ferrari</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Audi</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Lamborghini</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Rolls Royce</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Price Filter -->
+                            <div class="relative">
+                                <input type="checkbox" id="price-filter" class="hidden filter-checkbox">
+                                <label for="price-filter" class="filter-label cursor-pointer bg-gray-800 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                    Prix <i data-feather="chevron-down" class="ml-2 w-4 h-4"></i>
+                                </label>
+                                <div class="absolute z-10 mt-2 w-64 bg-gray-800 rounded-lg shadow-lg py-1 hidden">
+                                    <div class="px-4 py-3">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-sm text-gray-300">50 000 €</span>
+                                            <span class="text-sm text-gray-300">500 000 €</span>
+                                        </div>
+                                        <input type="range" min="50000" max="500000" step="10000" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                        <div class="flex justify-between mt-4">
+                                            <input type="number" min="50000" max="500000" placeholder="Min" class="w-24 bg-gray-700 text-white px-2 py-1 rounded text-sm">
+                                            <input type="number" min="50000" max="500000" placeholder="Max" class="w-24 bg-gray-700 text-white px-2 py-1 rounded text-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Year Filter -->
+                            <div class="relative">
+                                <input type="checkbox" id="year-filter" class="hidden filter-checkbox">
+                                <label for="year-filter" class="filter-label cursor-pointer bg-gray-800 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                    Année <i data-feather="chevron-down" class="ml-2 w-4 h-4"></i>
+                                </label>
+                                <div class="absolute z-10 mt-2 w-64 bg-gray-800 rounded-lg shadow-lg py-1 hidden">
+                                    <div class="px-3 py-2">
+                                        <input type="text" placeholder="Rechercher une année..." class="w-full bg-gray-700 text-white px-3 py-1 rounded text-sm mb-2">
+                                    </div>
+                                    <div class="max-h-60 overflow-y-auto">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Toutes les années</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2023</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2022</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2021</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2020</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2019</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2018</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">2017</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mileage Filter -->
+                            <div class="relative">
+                                <input type="checkbox" id="mileage-filter" class="hidden filter-checkbox">
+                                <label for="mileage-filter" class="filter-label cursor-pointer bg-gray-800 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                    Kilométrage <i data-feather="chevron-down" class="ml-2 w-4 h-4"></i>
+                                </label>
+                                <div class="absolute z-10 mt-2 w-64 bg-gray-800 rounded-lg shadow-lg py-1 hidden">
+                                    <div class="px-4 py-3">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-sm text-gray-300">0 km</span>
+                                            <span class="text-sm text-gray-300">50 000 km</span>
+                                        </div>
+                                        <input type="range" min="0" max="50000" step="1000" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                        <div class="flex justify-between mt-4">
+                                            <input type="number" min="0" max="50000" placeholder="Min" class="w-24 bg-gray-700 text-white px-2 py-1 rounded text-sm">
+                                            <input type="number" min="0" max="50000" placeholder="Max" class="w-24 bg-gray-700 text-white px-2 py-1 rounded text-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reset Filters -->
+                            <button class="bg-transparent border border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white px-4 py-2 rounded-full text-sm">
+                                Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="relative">
+                            <input type="checkbox" id="sort-filter" class="hidden filter-checkbox">
+                            <label for="sort-filter" class="filter-label cursor-pointer bg-gray-800 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                Trier par <i data-feather="chevron-down" class="ml-2 w-4 h-4"></i>
+                            </label>
+                            <div class="absolute right-0 z-10 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg py-1 hidden">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Prix croissant</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Prix décroissant</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Année récente</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Année ancienne</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Kilométrage faible</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Puissance élevée</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Car 1 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/4" alt="Audi R8 V10" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-70 text-white px-3 py-1 rounded-full text-sm">
+                            Nouvelle arrivée
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Audi R8 V10 Performance</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">179 900 €</span>
+                            <span class="text-gray-400">2021 • 8 500 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">620 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.1s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/5" alt="Lamborghini Huracan" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-70 text-white px-3 py-1 rounded-full text-sm">
+                            Collection
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lamborghini Huracan Evo</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">289 900 €</span>
+                            <span class="text-gray-400">2020 • 6 200 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">640 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 2.9s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/6" alt="BMW M8 Competition" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">BMW M8 Competition</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">159 900 €</span>
+                            <span class="text-gray-400">2022 • 3 800 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">625 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.2s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/7" alt="Mercedes-AMG GT 63 S" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mercedes-AMG GT 63 S</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">189 900 €</span>
+                            <span class="text-gray-400">2021 • 9 100 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">639 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.2s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Car 5 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/8" alt="Porsche Taycan Turbo S" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-70 text-white px-3 py-1 rounded-full text-sm">
+                            Électrique
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Porsche Taycan Turbo S</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">219 900 €</span>
+                            <span class="text-gray-400">2022 • 5 600 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">761 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 2.8s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Car 6 -->
+                <div class="car-card bg-gray-900 rounded-lg overflow-hidden transition duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="http://static.photos/automotive/1024x576/9" alt="Ferrari Portofino M" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-70 text-white px-3 py-1 rounded-full text-sm">
+                            Cabriolet
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ferrari Portofino M</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-yellow-300 font-bold">239 900 €</span>
+                            <span class="text-gray-400">2021 • 7 300 km</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">620 CH</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">0-100km/h: 3.5s</span>
+                            <span class="bg-gray-800 px-3 py-1 rounded-full text-xs">Automatique</span>
+                        </div>
+                        <a href="reservation.html" class="block w-full text-center bg-yellow-300 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition duration-300">
+                            Réserver un essai
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center">
+                <nav class="inline-flex rounded-md shadow">
+                    <a href="#" class="px-3 py-2 rounded-l-md border border-gray-700 bg-gray-800 text-gray-400 hover:bg-gray-700">
+                        <i data-feather="chevron-left"></i>
+                    </a>
+                    <a href="#" class="px-4 py-2 border-t border-b border-gray-700 bg-gray-800 text-yellow-300 font-medium">1</a>
+                    <a href="#" class="px-4 py-2 border-t border-b border-gray-700 bg-gray-800 text-gray-400 hover:bg-gray-700">2</a>
+                    <a href="#" class="px-4 py-2 border-t border-b border-gray-700 bg-gray-800 text-gray-400 hover:bg-gray-700">3</a>
+                    <a href="#" class="px-4 py-2 border border-gray-700 rounded-r-md bg-gray-800 text-gray-400 hover:bg-gray-700">
+                        <i data-feather="chevron-right"></i>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 gold-gradient-text">LUXWHEELS</h3>
+                    <p class="text-gray-400">Le showroom automobile de luxe où l'excellence rencontre la passion.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Accueil</a></li>
+                        <li><a href="catalogue.html" class="text-yellow-300 hover:text-yellow-400 transition duration-300">Catalogue</a></li>
+                        <li><a href="galerie.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Galerie</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Showroom</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="reservation.html" class="text-gray-400 hover:text-yellow-300 transition duration-300">Réserver un essai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Financement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Livraison</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Certification</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300">Reprise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider">Contact</h4>
+                    <address class="not-italic text-gray-400">
+                        <p class="mb-2">123 Avenue des Champs-Élysées</p>
+                        <p class="mb-2">75008 Paris, France</p>
+                        <p class="mb-2">+33 1 23 45 67 89</p>
+                        <p class="mb-4">contact@luxwheels.com</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-yellow-300 transition duration-300"><i data-feather="linkedin"></i></a>
+                        </div>
+                    </address>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2023 LuxWheels. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Mentions légales</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Politique de confidentialité</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-300 text-sm transition duration-300">Conditions générales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('[aria-controls="mobile-menu"]');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !expanded);
+                mobileMenu.classList.toggle('hidden');
+                
+                // Change icon
+                const icon = this.querySelector('i');
+                if (expanded) {
+                    icon.setAttribute('data-feather', 'menu');
+                } else {
+                    icon.setAttribute('data-feather', 'x');
+                }
+                feather.replace();
+            });
+
+            // Filter dropdown functionality
+            document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const dropdown = this.nextElementSibling.nextElementSibling;
+                    if (this.checked) {
+                        dropdown.classList.remove('hidden');
+                    } else {
+                        dropdown.classList.add('hidden');
+                    }
+
+                    // Close other dropdowns when opening a new one
+                    if (this.checked) {
+                        document.querySelectorAll('.filter-checkbox').forEach(otherCheckbox => {
+                            if (otherCheckbox !== this && otherCheckbox.checked) {
+                                otherCheckbox.checked = false;
+                                otherCheckbox.nextElementSibling.nextElementSibling.classList.add('hidden');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.relative')) {
+                    document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                        checkbox.checked = false;
+                        checkbox.nextElementSibling.nextElementSibling.classList.add('hidden');
+                    });
+                }
+            });
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
